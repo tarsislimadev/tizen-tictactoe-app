@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Tic Tac Toe TV</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app" class="app">
+
+        <!-- HUD / Scoreboard -->
+        <header class="hud">
+            <div class="hud__title">TIC&nbsp;TAC&nbsp;TOE</div>
+            <div class="scoreboard" id="scoreboard">
+                <div class="score score--x">
+                    <span class="score__mark">X</span>
+                    <span class="score__label">Wins</span>
+                    <span class="score__value" id="scoreX">0</span>
+                </div>
+                <div class="score score--draw">
+                    <span class="score__mark">=</span>
+                    <span class="score__label">Draws</span>
+                    <span class="score__value" id="scoreDraw">0</span>
+                </div>
+                <div class="score score--o">
+                    <span class="score__mark">O</span>
+                    <span class="score__label">Wins</span>
+                    <span class="score__value" id="scoreO">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Turn / status banner -->
+        <div class="banner" id="banner">
+            <span class="banner__text" id="bannerText">Player X's turn</span>
+        </div>
+
+        <!-- 3x3 board -->
+        <main class="board-wrap">
+            <div class="board" id="board">
+                <button class="cell" data-row="0" data-col="0" aria-label="Row 1 Column 1"></button>
+                <button class="cell" data-row="0" data-col="1" aria-label="Row 1 Column 2"></button>
+                <button class="cell" data-row="0" data-col="2" aria-label="Row 1 Column 3"></button>
+                <button class="cell" data-row="1" data-col="0" aria-label="Row 2 Column 1"></button>
+                <button class="cell" data-row="1" data-col="1" aria-label="Row 2 Column 2"></button>
+                <button class="cell" data-row="1" data-col="2" aria-label="Row 2 Column 3"></button>
+                <button class="cell" data-row="2" data-col="0" aria-label="Row 3 Column 1"></button>
+                <button class="cell" data-row="2" data-col="1" aria-label="Row 3 Column 2"></button>
+                <button class="cell" data-row="2" data-col="2" aria-label="Row 3 Column 3"></button>
+                <div class="win-line" id="winLine"></div>
+            </div>
+        </main>
+
+        <!-- Bottom control bar -->
+        <footer class="controls">
+            <button class="ctrl-btn" id="btnNewGame">New Game</button>
+            <button class="ctrl-btn" id="btnMode">Mode: 1P Easy</button>
+        </footer>
+
+        <!-- Exit confirmation modal -->
+        <div class="modal" id="exitModal" aria-hidden="true">
+            <div class="modal__box">
+                <div class="modal__title">Exit Tic Tac Toe?</div>
+                <div class="modal__msg">Press Enter to confirm, or Back to cancel.</div>
+                <div class="modal__actions">
+                    <button class="ctrl-btn" id="btnExitConfirm">Exit</button>
+                    <button class="ctrl-btn" id="btnExitCancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="js/game.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>

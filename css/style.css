@@ -1,0 +1,335 @@
+/* ============================================================
+   Tic Tac Toe TV - 10-foot UI stylesheet
+   Canvas: 1920x1080 (landscape). 5% safe margin for overscan.
+   ============================================================ */
+
+:root {
+    --bg-0: #0b1026;
+    --bg-1: #141a3a;
+    --panel: #1d2550;
+    --panel-2: #232d63;
+    --grid-line: #3a4a9c;
+    --text: #f2f6ff;
+    --text-dim: #9fb0e0;
+    --x-color: #ff5a6e;
+    --o-color: #4fd2ff;
+    --accent: #7cf0c0;
+    --focus: #ffe14d;
+    --cell-size: 200px;
+    --gap: 18px;
+    --radius: 28px;
+    --safe: 5%; /* 5% safe margin */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, var(--bg-1), var(--bg-0) 70%);
+    color: var(--text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+}
+
+.app {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: var(--safe);
+    padding-left: 6%;
+    padding-right: 6%;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+        "hud"
+        "banner"
+        "board"
+        "controls";
+    align-items: center;
+    justify-items: center;
+}
+
+/* ---------------- HUD / Scoreboard ---------------- */
+.hud {
+    grid-area: hud;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hud__title {
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    background: linear-gradient(90deg, var(--x-color), var(--o-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 4px 24px rgba(79, 210, 255, 0.25);
+}
+
+.scoreboard {
+    display: flex;
+    gap: 26px;
+}
+
+.score {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas:
+        "mark label"
+        "value value";
+    align-items: center;
+    column-gap: 12px;
+    padding: 14px 28px;
+    min-width: 180px;
+    background: var(--panel);
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.score__mark {
+    grid-area: mark;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+}
+.score__label {
+    grid-area: label;
+    font-size: 24px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.score__value {
+    grid-area: value;
+    font-size: 44px;
+    font-weight: 800;
+    text-align: center;
+}
+.score--x .score__mark { color: var(--x-color); }
+.score--o .score__mark { color: var(--o-color); }
+.score--draw .score__mark { color: var(--accent); }
+
+/* ---------------- Banner ---------------- */
+.banner {
+    grid-area: banner;
+    margin-top: 8px;
+    padding: 14px 48px;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.banner.is-x { color: var(--x-color); }
+.banner.is-o { color: var(--o-color); }
+.banner.is-draw { color: var(--accent); }
+
+/* ---------------- Board ---------------- */
+.board-wrap {
+    grid-area: board;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell-size));
+    grid-template-rows: repeat(3, var(--cell-size));
+    gap: var(--gap);
+    padding: var(--gap);
+    background: var(--panel);
+    border-radius: 36px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.04);
+}
+
+.cell {
+    position: relative;
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background: var(--panel-2);
+    border: 3px solid var(--grid-line);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 130px;
+    font-weight: 900;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, border-color 0.15s ease,
+                box-shadow 0.15s ease, background 0.15s ease;
+    outline: none;
+}
+
+.cell .mark {
+    display: inline-block;
+    transform: scale(0.2);
+    opacity: 0;
+    transition: transform 0.22s cubic-bezier(.2, 1.4, 4, 1), opacity 0.2s ease;
+}
+.cell.filled .mark {
+    transform: scale(1);
+    opacity: 1;
+}
+.cell--x .mark { color: var(--x-color); text-shadow: 0 0 26px rgba(255, 90, 110, 0.7); }
+.cell--o .mark { color: var(--o-color); text-shadow: 0 0 26px rgba(79, 210, 255, 0.7); }
+
+/* Focus ring - unmistakable from 10 feet */
+.cell.focused {
+    border-color: var(--focus);
+    transform: scale(1.05);
+    box-shadow: 0 0 0 6px rgba(255, 225, 77, 0.55),
+                0 0 42px 8px rgba(255, 225, 77, 0.65);
+    z-index: 3;
+}
+.cell.win {
+    border-color: var(--accent);
+    box-shadow: 0 0 38px 6px rgba(124, 240, 192, 0.7);
+    animation: winPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes winPulse {
+    from { box-shadow: 0 0 24px 2px rgba(124, 240, 192, 0.5); }
+    to   { box-shadow: 0 0 46px 10px rgba(124, 240, 192, 0.9); }
+}
+
+/* Win strike-through line */
+.win-line {
+    position: absolute;
+    height: 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), #ffffff, var(--accent));
+    box-shadow: 0 0 26px 6px rgba(124, 240, 192, 0.9);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: transform 0.45s ease, opacity 0.2s ease;
+}
+.win-line.show {
+    transform: scaleX(1);
+    opacity: 1;
+}
+
+/* ---------------- Controls ---------------- */
+.controls {
+    grid-area: controls;
+    display: flex;
+    gap: 40px;
+    margin-top: 6px;
+}
+
+.ctrl-btn {
+    font-family: inherit;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text);
+    padding: 22px 52px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 3px solid var(--grid-line);
+    border-radius: var(--radius);
+    cursor: default;
+    outline: none;
+    transition: transform 0.12s ease, border-color 0.15s ease,
+                box-shadow 0.15s ease, background 0.15s ease;
+}
+.ctrl-btn.focused {
+    border-color: var(--focus);
+    transform: scale(1.05);
+    box-shadow: 0 0 0 6px rgba(255, 225, 77, 0.5),
+                0 0 40px 6px rgba(255, 225, 77, 0.6);
+    z-index: 3;
+}
+.ctrl-btn.pressed {
+    transform: scale(0.96);
+}
+
+/* ---------------- Modal ---------------- */
+.modal {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 8, 20, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+.modal__box {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 3px solid var(--grid-line);
+    border-radius: 36px;
+    padding: 56px 72px;
+    text-align: center;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.25s cubic-bezier(.2, 1.3, 4, 1);
+}
+.modal.show .modal__box {
+    transform: translateY(0) scale(1);
+}
+.modal__title {
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+.modal__msg {
+    font-size: 30px;
+    color: var(--text-dim);
+    margin-bottom: 44px;
+}
+.modal__actions {
+    display: flex;
+    gap: 36px;
+    justify-content: center;
+}
+
+/* ---------------- Toast ---------------- */
+.toast {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%) translateY(30px);
+    padding: 16px 40px;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--bg-0);
+    background: var(--accent);
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 30;
+}
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
